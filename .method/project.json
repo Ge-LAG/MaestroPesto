@@ -1,10 +1,10 @@
 {
-  "schema_version": 2,
-  "method_version": "7.1.1",
+  "schema_version": 3,
+  "method_version": "8.0.0",
   "template": false,
   "name": "MaestroPesto",
-  "revision": 12,
-  "updated_at": "2026-11-07",
+  "revision": 13,
+  "updated_at": "2026-11-23",
   "po": "Guillaume",
   "focus_id": "phase11-recette-inversee",
   "next_action": "Phase 11 en review sur Ge-LAG/recette-inversee (2d4d044, non poussée) : lots A à D livrés, contrôles verts. Côté PO : passer acceptance-phase11 (12 étapes), puis décider la livraison (push et PR vers main sous delivery-gate). Restent aussi à consigner acceptance-phase09 et acceptance-phase10.",
@@ -47,6 +47,9 @@
     "reports": {},
     "integration": null,
     "reason": null,
-    "resume_on": null
+    "resume_on": null,
+    "risk": null,
+    "crew": [],
+    "mandate": null
   }
 }
