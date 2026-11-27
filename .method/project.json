@@ -1,29 +1,17 @@
 {
-  "schema_version": 3,
-  "method_version": "8.0.0",
+  "schema_version": 4,
+  "method_version": "9.0.0",
   "template": false,
   "name": "MaestroPesto",
-  "revision": 13,
-  "updated_at": "2026-11-23",
   "po": "Guillaume",
-  "focus_id": "phase11-recette-inversee",
-  "next_action": "Phase 11 en review sur Ge-LAG/recette-inversee (2d4d044, non poussée) : lots A à D livrés, contrôles verts. Côté PO : passer acceptance-phase11 (12 étapes), puis décider la livraison (push et PR vers main sous delivery-gate). Restent aussi à consigner acceptance-phase09 et acceptance-phase10.",
-  "profile_id": "profile",
-  "roadmap_id": "roadmap",
-  "blocked_on": [],
-  "pending_acceptance": [
-    "acceptance-phase09",
-    "acceptance-phase10",
-    "acceptance-phase11"
-  ],
-  "external_authorizations": [
-    "livraison-phase09-10"
-  ],
+  "revision": 1,
+  "updated_at": "2026-11-27",
   "autonomy": {
     "level": "branch",
     "chosen_by": null,
     "chosen_on": null,
-    "quote": null
+    "quote": null,
+    "question": null
   },
   "vision": {
     "revision": 0,
@@ -32,24 +20,27 @@
     "accepted_by": null,
     "accepted_on": null
   },
-  "loop": {
+  "run": {
     "state": "idle",
-    "cycle": 0,
-    "step": null,
-    "max_cycles": 10,
-    "first_cycle": 0,
-    "clean_streak": 0,
-    "failed_streak": 0,
-    "fix_rounds": 0,
-    "candidate": null,
-    "vision_frozen": null,
-    "actors": {},
-    "reports": {},
-    "integration": null,
+    "started_on": null,
+    "deliveries": null,
+    "until": null,
+    "delivered": 0,
     "reason": null,
-    "resume_on": null,
-    "risk": null,
-    "crew": [],
-    "mandate": null
-  }
+    "resume_on": null
+  },
+  "resume": {
+    "state": "Projet passé de la méthode 8.0.0 à la 9.0.0 le 2026-11-27. L’ancien état est conservé sous .method/archive.",
+    "next": "Phase 11 en review sur Ge-LAG/recette-inversee (2d4d044, non poussée) : lots A à D livrés, contrôles verts. Côté PO : passer acceptance-phase11 (12 étapes), puis décider la livraison (push et PR vers main sous delivery-gate). Restent aussi à consigner acceptance-phase09 et acceptance-phase10.",
+    "how": "python .method/tools/method.py next",
+    "by": "migrate",
+    "at": "2026-11-27T09:27",
+    "blocker": null
+  },
+  "checkpoint": {
+    "journal": null,
+    "project": null
+  },
+  "required_means": [],
+  "deployments": {}
 }

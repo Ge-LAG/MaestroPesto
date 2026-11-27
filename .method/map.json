@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "next": 4,
+  "tickets": [
+    {
+      "id": "T-001",
+      "for": "po",
+      "status": "open",
+      "detail": "Human check carried from acceptance-phase09: see archive for the sheet.",
+      "criteria": [],
+      "serves": [],
+      "blocked_by": [],
+      "origin": null,
+      "created": "2026-11-27",
+      "closed": null,
+      "claimed_by": null,
+      "title": "Recette PO : smoke test Phase 09 (retour n°4)",
+      "type": "task",
+      "legacy": "acceptance-phase09",
+      "needs_card": true,
+      "card": {
+        "why": "Vérification que seul un humain peut faire. Facultative.",
+        "if_nothing": "Rien n’est bloqué : la vérification reste notée comme non faite."
+      }
+    },
+    {
+      "id": "T-002",
+      "for": "po",
+      "status": "open",
+      "detail": "Human check carried from acceptance-phase10: see archive for the sheet.",
+      "criteria": [],
+      "serves": [],
+      "blocked_by": [],
+      "origin": null,
+      "created": "2026-11-27",
+      "closed": null,
+      "claimed_by": null,
+      "title": "Recette PO : smoke test Phase 10 (cohérence métier et procédé)",
+      "type": "task",
+      "legacy": "acceptance-phase10",
+      "needs_card": true,
+      "card": {
+        "why": "Vérification que seul un humain peut faire. Facultative.",
+        "if_nothing": "Rien n’est bloqué : la vérification reste notée comme non faite."
+      }
+    },
+    {
+      "id": "T-003",
+      "for": "po",
+      "status": "open",
+      "detail": "Human check carried from acceptance-phase11: see archive for the sheet.",
+      "criteria": [],
+      "serves": [],
+      "blocked_by": [],
+      "origin": null,
+      "created": "2026-11-27",
+      "closed": null,
+      "claimed_by": null,
+      "title": "Recette PO : recette à l'envers (Phase 11)",
+      "type": "task",
+      "legacy": "acceptance-phase11",
+      "needs_card": true,
+      "card": {
+        "why": "Vérification que seul un humain peut faire. Facultative.",
+        "if_nothing": "Rien n’est bloqué : la vérification reste notée comme non faite."
+      }
+    }
+  ],
+  "fog": [],
+  "out_of_scope": []
+}
