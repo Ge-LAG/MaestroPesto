@@ -1,5 +1,5 @@
 # Scripts
 
-Ce dossier recevra les scripts d'import et de maintenance du POC.
+This directory will contain the POC's import and maintenance scripts.
 
-Premier script attendu : import XML Ciqual vers SQLite/Drift.
+First planned script: import Ciqual XML into SQLite/Drift.

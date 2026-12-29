@@ -1,87 +1,87 @@
-# Rapport de couverture — Phase 1
+# Coverage report — Phase 1
 
 - dataset_version: 1.0.0
 - schema_version: 1.0.0
 - generated_at: 2026-08-22
 
-## 1. Totaux
-- Lignes totales : **603**
-- Ingrédients avec au moins une correspondance externe : **583** (96.7%)
-- Sans correspondance externe : **20** (3.3%)
-- Domaines couverts : **10** (préfixes ingredient_id)
+## 1. Totals
+- Total rows : **603**
+- Ingredients with at least one external match : **583** (96.7%)
+- Without an external match : **20** (3.3%)
+- Domains covered : **10** (ingredient_id prefixes)
 
-## 2. Distribution par `category_level_1`
-- végétal: 242
+## 2. Distribution by `category_level_1`
+- plant (`végétal`): 242
 - animal: 103
-- ingrédient technique: 100
-- boisson: 73
+- technical ingredient (`ingrédient technique`): 100
+- beverage (`boisson`): 73
 - condiment: 39
-- préparation: 16
-- sous-produit culinaire: 9
+- preparation (`préparation`): 16
+- culinary by-product (`sous-produit culinaire`): 9
 - fungi: 7
-- algue: 7
+- algae (`algue`): 7
 - ferment: 7
 
-## 3. Distribution par `category_level_2` (top 25)
-- légume: 45
+## 3. Distribution by `category_level_2` (top 25)
+- vegetable (`légume`): 45
 - fruit: 40
-- produit laitier: 38
-- sauce fermentée: 27
-- légumineuse: 26
-- produit dérivé: 26
-- sous-produit: 23
-- fruit sec: 22
-- épice: 21
-- matière grasse: 18
-- hydrocolloïde: 18
-- spiritueux/liqueur: 18
-- herbe aromatique: 16
-- viande: 16
-- sucre: 16
-- soft/ingrédient cocktail: 16
-- pâte/sauce: 16
-- poisson: 15
-- café/thé/infusion: 14
-- vin/cidre: 13
-- graine aromatique: 12
+- dairy product (`produit laitier`): 38
+- fermented sauce (`sauce fermentée`): 27
+- legume (`légumineuse`): 26
+- derived product (`produit dérivé`): 26
+- by-product (`sous-produit`): 23
+- dried fruit (`fruit sec`): 22
+- spice (`épice`): 21
+- fat (`matière grasse`): 18
+- hydrocolloid (`hydrocolloïde`): 18
+- spirit/liqueur (`spiritueux/liqueur`): 18
+- aromatic herb (`herbe aromatique`): 16
+- meat (`viande`): 16
+- sugar (`sucre`): 16
+- soft drink/cocktail ingredient (`soft/ingrédient cocktail`): 16
+- paste/sauce (`pâte/sauce`): 16
+- fish (`poisson`): 15
+- coffee/tea/infusion (`café/thé/infusion`): 14
+- wine/cider (`vin/cidre`): 13
+- aromatic seed (`graine aromatique`): 12
 - sauce: 12
-- céréale: 10
-- abats: 9
-- bouillon/fond: 9
+- cereal (`céréale`): 10
+- offal (`abats`): 9
+- broth/stock (`bouillon/fond`): 9
 
-## 4. Distribution par `category_level_3` (top 30)
-- sauce fermentée: 27
-- graine: 25
-- spiritueux: 18
-- feuille fraîche: 16
-- pièce de viande: 16
-- sucrant: 16
-- légume-feuille: 15
-- épice moulue: 15
-- huile végétale: 15
-- poisson entier: 14
-- graine sèche: 13
-- graine cuite: 13
-- farine: 13
-- flocons: 13
-- boisson chaude: 13
-- fruit tropical: 12
+## 4. Distribution by `category_level_3` (top 30)
+- fermented sauce (`sauce fermentée`): 27
+- seed (`graine`): 25
+- spirit (`spiritueux`): 18
+- fresh leaf (`feuille fraîche`): 16
+- cut of meat (`pièce de viande`): 16
+- sweetener (`sucrant`): 16
+- leafy vegetable (`légume-feuille`): 15
+- ground spice (`épice moulue`): 15
+- vegetable oil (`huile végétale`): 15
+- whole fish (`poisson entier`): 14
+- dried seed (`graine sèche`): 13
+- cooked seed (`graine cuite`): 13
+- flour (`farine`): 13
+- flakes (`flocons`): 13
+- hot beverage (`boisson chaude`): 13
+- tropical fruit (`fruit tropical`): 12
 - sauce: 12
-- fruit à coque: 11
-- fruit à coque torréfié: 11
-- lait: 11
-- vin: 11
-- baie: 10
-- légume-bulbe: 10
-- abats divers: 9
-- bouillon: 9
-- jus: 8
-- agrume: 8
-- mollusque: 8
-- crème: 8
-- bière: 8
+- tree nut (`fruit à coque`): 11
+- roasted tree nut (`fruit à coque torréfié`): 11
+- milk (`lait`): 11
+- wine (`vin`): 11
+- berry (`baie`): 10
+- bulb vegetable (`légume-bulbe`): 10
+- various offal (`abats divers`): 9
+- broth (`bouillon`): 9
+- juice (`jus`): 8
+- citrus fruit (`agrume`): 8
+- mollusc (`mollusque`): 8
+- cream (`crème`): 8
+- beer (`bière`): 8
 
-## 5. Distribution par `processing_state`
+## 5. Distribution by `processing_state`
 - fresh: 180
 - fermented: 77
 - dried: 74
@@ -114,7 +114,7 @@
 - clarified: 1
 - instant: 1
 
-## 6. Distribution par source
+## 6. Distribution by source
 - MAESTRO_INTERNAL: 603
 - FOODON: 583
 - CIQUAL: 217
@@ -122,7 +122,7 @@
 - FOODEX2: 9
 - LANGUAL: 1
 
-## 7. Distribution par domaine (préfixe d'identifiant)
+## 7. Distribution by domain (identifier prefix)
 - ANIMAL: 34
 - BEV: 73
 - COND: 39
@@ -134,14 +134,14 @@
 - PLANT: 204
 - TECH: 136
 
-## 8. Zones de faiblesse connues
-- Fromages affinés : on a les grandes familles mais pas tous les AOP ;
-  intentionnellement, ce sont des références de marque (voir excluded_items).
-- Boissons asiatiques traditionnelles (boba/tapioca, lait de soja fermenté) : peu couvertes ; ajoutables en v1.1.
-- Insectes comestibles : hors périmètre (réglementation UE stricte).
-- Variétés botaniques fines (ex. 100 cultivars de pomme) : non fragmentées volontairement, elles sont gérées par le moteur comme variation d'une même identité générique.
-- Sous-produits carnés (gelatine, saindoux) : présents ; certains abats rares absents.
+## 8. Known coverage gaps
+- Ripened cheeses: the main families are covered, but not all PDOs (AOP);
+  this is intentional, as they are brand references (see excluded_items).
+- Traditional Asian drinks (boba/tapioca, fermented soy milk): poorly covered; may be added in v1.1.
+- Edible insects: out of scope (strict EU regulations).
+- Fine-grained botanical varieties (e.g. 100 apple cultivars): intentionally not split; the engine handles them as variations of a single generic identity.
+- Meat by-products (gelatin, lard): present; some rare offal is missing.
 
-## 9. Conformité politique de licence
-- Sources NON approuvées pour ingestion : ['EUROFIR', 'FOODB']
-- Toutes les autres sources (CIQUAL, USDA FoodData Central, FoodOn, FAO/INFOODS, PubChem, ChEBI, LanguaL, FoodEx2) sont sous licences compatibles (CC/Licence Ouverte / public domain) — voir DATA_SOURCE_REGISTER.csv.
+## 9. Licence policy compliance
+- Sources NOT approved for ingestion : ['EUROFIR', 'FOODB']
+- All other sources (CIQUAL, USDA FoodData Central, FoodOn, FAO/INFOODS, PubChem, ChEBI, LanguaL, FoodEx2) are under compatible licences (CC/Licence Ouverte / public domain) — see DATA_SOURCE_REGISTER.csv.

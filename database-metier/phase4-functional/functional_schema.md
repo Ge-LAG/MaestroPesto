@@ -1,4 +1,4 @@
-# Schéma — Phase 4 (fonctionnel & process)
+# Schema — Phase 4 (functional & processing)
 
 - dataset_version: 1.0.0
 - schema_version: 1.0.0
@@ -7,32 +7,32 @@
 ## Tables
 
 ### `functional_components.csv`
-Ontologie des composants fonctionnels (protéines, polysaccharides, lipides, petites molécules).
+Ontology of functional components (proteins, polysaccharides, lipids, small molecules).
 
 ### `functional_ingredients.csv`
-Propriétés intrinsèques d'un ingrédient dans un état donné. Format : un ingrédient peut avoir
-plusieurs lignes (une par état).
+Intrinsic properties of an ingredient in a given state. Format: an ingredient can have
+several rows (one per state).
 
 ### `process_operations.csv`
-Catalogue des opérations unitaires applicables.
+Catalogue of applicable unit operations.
 
 ### `interaction_rules.csv`
-Règles physico-chimiques avec domaine d'application, conditions opératoires et sorties.
+Physicochemical rules with domain of applicability, operating conditions and outputs.
 
 ### `experimental_validation_cases.csv`
-Cas expérimentaux servant à tester et calibrer les règles.
+Experimental cases used to test and calibrate the rules.
 
 ## Conventions
 
-- Une règle a **toujours** un `applicability_domain`. Si le système sort du domaine,
-  statut `OUT_OF_DOMAIN` et confiance fortement réduite.
-- L'ordre d'incorporation est représenté par `order_constraints`.
-- Les unités sont explicites (g, mg, %, etc.).
-- Les valeurs manquantes restent vides (jamais '0' pour 'inconnu').
+- A rule **always** has an `applicability_domain`. If the system goes outside the domain,
+  status is `OUT_OF_DOMAIN` and confidence is greatly reduced.
+- The order of incorporation is represented by `order_constraints`.
+- Units are explicit (g, mg, %, etc.).
+- Missing values remain empty (never '0' for 'unknown').
 
-## Validations QA
+## QA validations
 
-- Au moins 1 référence par règle (`source_refs` non vide).
-- `confidence` dans [0, 1].
-- Pas d'extrapolation cachée : champ `extrapolation_allowed`.
-- Composants référencés doivent exister dans `functional_components.csv`.
+- At least 1 reference per rule (`source_refs` non-empty).
+- `confidence` within [0, 1].
+- No hidden extrapolation: field `extrapolation_allowed`.
+- Referenced components must exist in `functional_components.csv`.

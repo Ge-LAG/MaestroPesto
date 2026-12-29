@@ -1,17 +1,17 @@
-# Rapport de couverture — Phase 3
+# Coverage report — Phase 3
 
 - dataset_version: 1.0.0
 - schema_version: 1.0.0
 - generated_at: 2026-08-22
 
 ## 1. Volumes
-- Composés aromatiques : **39**
-- Ingrédients avec profil composé : **30**
-- Paires analysées : **4560**
-- Hyper-interactions documentées : **5**
-- Lignes flavor_compatibility.csv : **4593**
+- Aroma compounds : **39**
+- Ingredients with compound profiles : **30**
+- Pairs analysed : **4560**
+- Higher-order interactions documented : **5**
+- Rows in flavor_compatibility.csv : **4593**
 
-## 2. Couverture par descripteur (top 20)
+## 2. Coverage by descriptor (top 20)
 - sweet: 29
 - fruity: 27
 - umami: 20
@@ -33,62 +33,62 @@
 - tropical: 6
 - sulfurous: 6
 
-## 3. Couverture par source (composés)
+## 3. Coverage by source (compounds)
 - FLAVORDB2: 39
 - PUBCHEM: 39
 - CHEBI: 39
 
-## 4. Sources approuvées
-- FLAVORDB2 : CC BY-NC-SA 4.0 — usage non commercial.
+## 4. Approved sources
+- FLAVORDB2 : CC BY-NC-SA 4.0 — non-commercial use.
 - PubChem : public domain.
 - ChEBI : CC BY 4.0.
-- CULINARY_LIT : corpus culinaire général (public).
+- CULINARY_LIT : general culinary corpus (public).
 
-## 5. Ingrédients sans profil aromatique
-- Abricot crue
+## 5. Ingredients without an aroma profile
+- Raw apricot (`Abricot crue`)
 - Absinthe
-- Acide ascorbique
-- Acide citrique
-- Acide tartrique
+- Ascorbic acid (`Acide ascorbique`)
+- Citric acid (`Acide citrique`)
+- Tartaric acid (`Acide tartrique`)
 - Agar-agar
-- Airelle crue
-- Alginate de sodium
-- Amande crue
-- Amande torréfiée
-- Amarante grain
-- Amidon de maïs (modifié)
-- Amidon de maïs natif
-- Amidon de pomme de terre
-- Amidon modifié E1422
-- Anis vert
-- Anis étoilé
-- Arachide crue
-- Arachide torréfiée
+- Raw lingonberry (`Airelle crue`)
+- Sodium alginate (`Alginate de sodium`)
+- Raw almond (`Amande crue`)
+- Roasted almond (`Amande torréfiée`)
+- Amaranth grain (`Amarante grain`)
+- Corn starch (modified) (`Amidon de maïs (modifié)`)
+- Native corn starch (`Amidon de maïs natif`)
+- Potato starch (`Amidon de pomme de terre`)
+- Modified starch E1422 (`Amidon modifié E1422`)
+- Anise (`Anis vert`)
+- Star anise (`Anis étoilé`)
+- Raw peanut (`Arachide crue`)
+- Roasted peanut (`Arachide torréfiée`)
 - Armagnac
-- Arôme naturel de vanille
-- Aubergine
-- Avoine grain
-- Babeurre
-- Bar
-- Bergamote cru
-- Bette
-- Betterave
-- Beurre de amande
-- Beurre de arachide
-- Beurre de cajou
-- Beurre de noisette
-- Beurre de noix de macadamia
-- Beurre de noix du brésil
-- Beurre de pistache
-- Bicarbonate de soude
-- Bière ambrée
-- Bière de blé
-- Bière pils
-- Bière sans alcool
-- (513 au total — extension incrémentale)
+- Natural vanilla flavouring (`Arôme naturel de vanille`)
+- Eggplant (`Aubergine`)
+- Oat grain (`Avoine grain`)
+- Buttermilk (`Babeurre`)
+- Sea bass (`Bar`)
+- Raw bergamot (`Bergamote cru`)
+- Chard (`Bette`)
+- Beetroot (`Betterave`)
+- Almond butter (`Beurre de amande`)
+- Peanut butter (`Beurre de arachide`)
+- Cashew butter (`Beurre de cajou`)
+- Hazelnut butter (`Beurre de noisette`)
+- Macadamia nut butter (`Beurre de noix de macadamia`)
+- Brazil nut butter (`Beurre de noix du brésil`)
+- Pistachio butter (`Beurre de pistache`)
+- Baking soda (`Bicarbonate de soude`)
+- Amber beer (`Bière ambrée`)
+- Wheat beer (`Bière de blé`)
+- Pilsner (`Bière pils`)
+- Non-alcoholic beer (`Bière sans alcool`)
+- (513 in total — incremental extension)
 
-## 6. Doctrine de couverture
-- On ne stocke pas toutes les combinaisons de 3-5 ingrédients :
-  le moteur les calcule à la demande depuis les ingrédients, composés et descripteurs.
-- Les accords documentés (`PAIRWISE_GOLD`, `HIGHER_ORDER`) servent à calibrer et tester.
-- Aucune prédiction n'est présentée comme mesure.
+## 6. Coverage doctrine
+- Not all combinations of 3-5 ingredients are stored:
+  the engine calculates them on demand from the ingredients, compounds and descriptors.
+- Documented pairings (`PAIRWISE_GOLD`, `HIGHER_ORDER`) are used for calibration and testing.
+- No prediction is presented as a measurement.

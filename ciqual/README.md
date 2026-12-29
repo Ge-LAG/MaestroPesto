@@ -1,13 +1,13 @@
 # Ciqual
 
-Le repo conserve uniquement le format XML de la table Ciqual.
+The repo retains only the XML format of the Ciqual table.
 
-Raison : les fichiers XML sont structurés par tables métier et se transforment directement vers SQLite/Drift sans dépendance à un lecteur Excel.
+Reason: the XML files are structured by domain-specific tables and convert directly to SQLite/Drift without depending on an Excel reader.
 
-Fichiers conservés :
+Files retained:
 
-- `alim_2025_11_03.xml` : aliments
-- `alim_grp_2025_11_03.xml` : groupes et sous-groupes
-- `const_2025_11_03.xml` : constituants nutritionnels
-- `compo_2025_11_03.xml` : valeurs nutritionnelles par aliment
-- `sources_2025_11_03.xml` : sources
+- `alim_2025_11_03.xml`: foods
+- `alim_grp_2025_11_03.xml`: groups and subgroups
+- `const_2025_11_03.xml`: nutritional constituents
+- `compo_2025_11_03.xml`: nutritional values by food
+- `sources_2025_11_03.xml`: sources

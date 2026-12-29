@@ -1,34 +1,34 @@
-# Chaîne d'enrichissement des données
+# Data enrichment pipeline
 
-`database-metier/` est une source gelée : tout enrichissement passe par les
-générateurs de `tool/` et atterrit dans `assets/database-enrichment/`,
-importé au démarrage de l'application (import sauté si les fichiers n'ont
-pas changé). Chaque valeur produite cite sa source ; la page « Sources des
-données » de l'application en donne la liste et les licences.
+`database-metier/` is a frozen source: all enrichment goes through the
+generators in `tool/` and ends up in `assets/database-enrichment/`,
+which is imported at application startup (the import is skipped if the files
+have not changed). Each value produced cites its source; the application's
+"Sources des données" (Data sources) page lists the sources and licences.
 
-## Régénérer
+## Regenerate
 
 ```bash
-bash tool/fetch_open_sources.sh                 # jeux ouverts → tool/.cache/
-dart run tool/generate_ciqual_enrichment.dart    # Ciqual 2025 (dossier ciqual/)
-dart run tool/generate_usda_enrichment.dart      # USDA FDC + composition calculée
-dart run tool/generate_allergen_enrichment.dart  # allergènes (annexe II UE)
-dart run tool/generate_corpus_pairings.dart      # accords Escoffier 1907
-dart run tool/generate_metier_enrichment.dart    # pH, portions, rétentions, profils, accords
+bash tool/fetch_open_sources.sh                 # open datasets → tool/.cache/
+dart run tool/generate_ciqual_enrichment.dart    # Ciqual 2025 (ciqual/ directory)
+dart run tool/generate_usda_enrichment.dart      # USDA FDC + calculated composition
+dart run tool/generate_allergen_enrichment.dart  # allergens (EU Annex II)
+dart run tool/generate_corpus_pairings.dart      # Escoffier 1907 pairings
+dart run tool/generate_metier_enrichment.dart    # pH, portions, retention factors, profiles, pairings
 ```
 
-L'ordre compte : le générateur métier lit les sorties des précédents.
+Order matters: the domain-specific generator reads the outputs from the previous generators.
 
-## Données curatées (`tool/data/`)
+## Curated data (`tool/data/`)
 
-| Fichier | Rôle |
+| File | Role |
 |---|---|
-| `ciqual_aliases.csv` | rapprochements Ciqual explicites (`equivalent`, `proxy`, `none` pour interdire un rapprochement par nom erroné) |
-| `usda_aliases.csv` | ingrédients absents de Ciqual → aliment USDA FoodData Central |
-| `composition_formulas.csv` | préparations de base (roux, mirepoix…) et substances pures, calculées |
-| `usda_portions_map.csv` | portion USDA retenue par ingrédient (densité, pièce, gousse, brin…) |
-| `fda_ph_2007.csv`, `fda_ph_map.csv` | liste FDA des pH et rapprochement manuel |
-| `rf6_map.csv` | couple (groupe, cuisson) → catégories USDA de rétention |
-| `corpus_lexicon.csv`, `corpus_pairings.csv` | lexique anglais 1907 et accords observés |
-| `allergen_rules.csv`, `allergen_overrides.csv` | règles et corrections d'allergènes |
-| `culinary_units.csv`, `physchem_rules.csv`, `flavor_profiles.csv`, `process_factors.csv`, `culinary_pairings.csv` | règles et curation internes (estimations signalées comme telles dans l'application) |
+| `ciqual_aliases.csv` | explicit Ciqual matches (`equivalent`, `proxy`, `none` to prevent an incorrect name match) |
+| `usda_aliases.csv` | ingredients missing from Ciqual → USDA FoodData Central food |
+| `composition_formulas.csv` | base preparations (roux, mirepoix…) and pure substances, calculated |
+| `usda_portions_map.csv` | USDA portion selected per ingredient (density, item, clove, sprig…) |
+| `fda_ph_2007.csv`, `fda_ph_map.csv` | FDA pH list and manual matching |
+| `rf6_map.csv` | pair (group, cooking method) → USDA retention categories |
+| `corpus_lexicon.csv`, `corpus_pairings.csv` | 1907 English lexicon and observed pairings |
+| `allergen_rules.csv`, `allergen_overrides.csv` | allergen rules and corrections |
+| `culinary_units.csv`, `physchem_rules.csv`, `flavor_profiles.csv`, `process_factors.csv`, `culinary_pairings.csv` | internal rules and curation (estimates are identified as such in the application) |

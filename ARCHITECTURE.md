@@ -1,38 +1,38 @@
 # MaestroPesto Architecture
 
-MaestroPesto est une application Flutter local-first pour gerer des recettes, leurs ingredients, leur export PDF et leur bilan nutritionnel Ciqual.
+MaestroPesto is a local-first Flutter application for managing recipes and their ingredients, exporting them to PDF, and calculating their Ciqual nutritional breakdown.
 
-## Cibles
+## Targets
 
-- POC local : Flutter Windows.
-- Desktop : Windows, macOS, Linux.
-- Mobile : Android, iOS.
-- Stockage cible : SQLite via Drift.
+- Local POC: Flutter on Windows.
+- Desktop: Windows, macOS, Linux.
+- Mobile: Android, iOS.
+- Target storage: SQLite via Drift.
 
-## Organisation cible
+## Target structure
 
 ```text
 lib/
   app/                  shell, theme, navigation
   core/
-    database/           Drift, migrations, repositories communs
-    ids/                generation d'identifiants
+    database/           Drift, migrations, shared repositories
+    ids/                identifier generation
   features/
-    recipes/            CRUD, classeur, tags, ingredients
-    nutrition/          import Ciqual et moteur nutritionnel
-    export/             export PDF
-    sync/               snapshot puis sync evenementielle
-ciqual/                 source Ciqual XML
-database/               schema SQL de reference
-scripts/                scripts d'import et maintenance
-test/                   tests Flutter et domaine
+    recipes/            CRUD, recipe binder, tags, ingredients
+    nutrition/          Ciqual import and nutrition engine
+    export/             PDF export
+    sync/               snapshot, then event-based sync
+ciqual/                 Ciqual XML source
+database/               reference SQL schema
+scripts/                import and maintenance scripts
+test/                   Flutter and domain tests
 ```
 
-## Persistance
+## Persistence
 
-Le POC doit demarrer avec une base SQLite locale. Drift servira de couche typage, migrations et requetes reactives.
+The POC must start with a local SQLite database. Drift will provide typing, migrations, and reactive queries.
 
-Les entites principales :
+Main entities:
 
 - `recipes`
 - `recipe_steps`
@@ -43,13 +43,13 @@ Les entites principales :
 - `ciqual_nutrients`
 - `sync_events`
 
-Le schema de reference vit dans `database/schema.sql`.
+The reference schema is in `database/schema.sql`.
 
 ## Sync
 
-Premiere version testable : export/import de snapshot.
+First testable version: snapshot export/import.
 
-Version suivante : dossier de sync partage avec evenements idempotents.
+Next version: shared sync folder with idempotent events.
 
 ```text
 maestropesto-sync/
@@ -58,21 +58,21 @@ maestropesto-sync/
   snapshots/
 ```
 
-Politique de conflit POC : last-write-wins au niveau recette, puis merge par champ une fois l'editeur stabilise.
+POC conflict policy: last-write-wins at recipe level, followed by field-level merging once the editor is stable.
 
 ## Nutrition
 
-Le repo conserve uniquement les fichiers XML Ciqual. Ils seront importes vers SQLite pour que l'app puisse chercher les aliments et calculer les nutriments hors ligne.
+The repo retains only the Ciqual XML files. They will be imported into SQLite so the app can search foods and calculate nutrients offline.
 
-Nutriments POC :
+POC nutrients:
 
-- energie kcal
-- proteines
-- glucides
-- sucres
-- fibres
-- lipides
-- acides gras satures
-- sel
+- energy in kcal
+- protein
+- carbohydrates
+- sugars
+- fibre
+- fat
+- saturated fatty acids
+- salt
 
-Une recette peut etre utilisee comme ingredient d'une autre recette. Le moteur nutritionnel devra resoudre ces references recursivement et bloquer les cycles.
+A recipe can be used as an ingredient in another recipe. The nutrition engine must resolve these references recursively and prevent cycles.
