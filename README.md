@@ -1,24 +1,24 @@
 # MaestroPesto
 
-Application Flutter local-first de gestion de recettes de cuisine.
+Local-first Flutter application for managing cooking recipes.
 
-## État
+## Status
 
-POC en cours :
+POC in progress:
 
-- interface responsive desktop/mobile
-- classeur de recettes avec recherche et tags
-- fiches recettes de démonstration
-- données Ciqual conservées au format XML
+- responsive desktop/mobile interface
+- recipe binder with search and tags
+- demonstration recipe cards
+- Ciqual data retained in XML format
 
-## Lancer
+## Run
 
 ```powershell
 flutter pub get
 flutter run -d windows
 ```
 
-## Tester
+## Test
 
 ```powershell
 flutter test
@@ -27,9 +27,9 @@ flutter test
 ## Structure
 
 ```text
-lib/        application Flutter
+lib/        Flutter application
 test/       tests
-ciqual/     source Ciqual XML
-database/   schéma SQLite cible
-scripts/    scripts projet
+ciqual/     Ciqual XML source
+database/   target SQLite schema
+scripts/    project scripts
 ```

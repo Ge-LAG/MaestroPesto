@@ -1,15 +1,15 @@
-# Spécification moteur de règles — Phase 4
+# Rule engine specification — Phase 4
 
 - dataset_version: 1.0.0
 - schema_version: 1.0.0
 - generated_at: 2026-08-22
 
-## Vue d'ensemble
+## Overview
 
-Le moteur de règles applique le jeu de données `interaction_rules.csv` à une formulation
-donnée (composition + process sequence) pour prédire un comportement fonctionnel.
+The rule engine applies the `interaction_rules.csv` dataset to a given formulation
+(composition + process sequence) to predict functional behaviour.
 
-## Entrée
+## Input
 
 ```json
 {
@@ -25,20 +25,20 @@ donnée (composition + process sequence) pour prédire un comportement fonctionn
 }
 ```
 
-## Algorithme (concept)
+## Algorithm (concept)
 
-1. Résoudre les composants fonctionnels présents depuis `functional_ingredients.csv` × `functional_components.csv`.
-2. Pour chaque règle applicable au set de composants :
-   - Vérifier `ingredient_constraints`, `composition_constraints` (calculées depuis les masses).
-   - Vérifier `process_constraints` (T, durée, ordre).
-   - Vérifier `ph_min/max`, `aw_min/max`, `shear_constraints`.
-   - Si tout matche, appliquer `predicted_effect` avec `effect_magnitude`.
-3. Cumuler les effets avec gestion des conflits (ex. 2 règles contradictoires).
-4. Calculer le score de confiance agrégé :
-   - confiance règle * confiance mapping composant * confiance mapping process.
-5. Identifier les situations `OUT_OF_DOMAIN` et baisser fortement le score.
+1. Resolve the functional components present from `functional_ingredients.csv` × `functional_components.csv`.
+2. For each rule applicable to the set of components :
+   - Check `ingredient_constraints`, `composition_constraints` (calculated from the masses).
+   - Check `process_constraints` (T, duration, order).
+   - Check `ph_min/max`, `aw_min/max`, `shear_constraints`.
+   - If all conditions match, apply `predicted_effect` with `effect_magnitude`.
+3. Accumulate the effects while handling conflicts (e.g. 2 contradictory rules).
+4. Calculate the aggregate confidence score :
+   - rule confidence * component mapping confidence * process mapping confidence.
+5. Identify `OUT_OF_DOMAIN` situations and significantly decrease the score.
 
-## Sortie (concept)
+## Output (concept)
 
 ```json
 {
@@ -60,14 +60,13 @@ donnée (composition + process sequence) pour prédire un comportement fonctionn
 }
 ```
 
-## Versionnement
+## Versioning
 
-- `score_method_version` dans `interaction_rules.csv` permet la coexistence de règles de
-  versions différentes.
-- Le moteur DOIT toujours préciser la version utilisée dans les sorties.
+- `score_method_version` in `interaction_rules.csv` allows rules with different versions to coexist.
+- The engine MUST always specify the version used in its output.
 
-## Limites assumées (v1)
+## Acknowledged limitations (v1)
 
-- Pas de ML : règles purement expertes + physico-chimiques documentées.
-- Pas de simulation CFD : la cinétique est capturée par des modèles semi-empiriques.
-- Pas de recommandation de sécurité alimentaire : une couche dédiée est prévue.
+- No ML: purely expert + documented physicochemical rules.
+- No CFD simulation: kinetics are captured by semi-empirical models.
+- No food safety recommendation: a dedicated layer is planned.

@@ -1,16 +1,16 @@
-# Rapport de couverture — Phase 4
+# Coverage report — Phase 4
 
 - dataset_version: 1.0.0
 - generated_at: 2026-08-22
 
 ## 1. Volumes
-- Composants fonctionnels : **40**
-- Ingrédients avec propriétés documentées : **18** / 771 (2.3%)
-- Opérations unitaires : **38**
-- Règles d'interaction : **16**
-- Cas expérimentaux : **10**
+- Functional components : **40**
+- Ingredients with documented properties : **18** / 771 (2.3%)
+- Unit operations : **38**
+- Interaction rules : **16**
+- Experimental cases : **10**
 
-## 2. Règles par famille
+## 2. Rules by family
 - gelling: 5
 - protein: 3
 - emulsion: 2
@@ -19,41 +19,41 @@
 - taste: 1
 - safety: 1
 
-## 3. Familles de phénomènes couvertes
-- Gélification (pectine HM/LM, gélatine, agar)
-- Émulsions (huile/eau, lécithine, jaune d'œuf)
-- Mousses (protéines)
-- Maillard et caramélisation
-- Gélatinisation et rétrogradation amidon
-- Coagulation protéique (thermique et acide)
-- Activité de l'eau (sécurité)
-- Perception sel/umami
+## 3. Families of phenomena covered
+- Gelation (HM/LM pectin, gelatin, agar)
+- Emulsions (oil/water, lecithin, egg yolk)
+- Foams (proteins)
+- Maillard reaction and caramelisation
+- Starch gelatinisation and retrogradation
+- Protein coagulation (thermal and acid-induced)
+- Water activity (safety)
+- Salt/umami perception
 
-## 4. Catégories d'ingrédients couvertes
-- végétal: 3 / 242 (1.2%)
+## 4. Ingredient categories covered
+- plant (`végétal`): 3 / 242 (1.2%)
 - animal: 6 / 103 (5.8%)
-- ingrédient technique: 8 / 100 (8.0%)
-- boisson: 1 / 73 (1.4%)
+- technical ingredient (`ingrédient technique`): 8 / 100 (8.0%)
+- beverage (`boisson`): 1 / 73 (1.4%)
 - condiment: 0 / 39 (0.0%)
-- préparation: 0 / 16 (0.0%)
-- sous-produit culinaire: 0 / 9 (0.0%)
+- preparation (`préparation`): 0 / 16 (0.0%)
+- culinary by-product (`sous-produit culinaire`): 0 / 9 (0.0%)
 - fungi: 0 / 7 (0.0%)
-- algue: 0 / 7 (0.0%)
+- algae (`algue`): 0 / 7 (0.0%)
 - ferment: 0 / 7 (0.0%)
 
-## 5. Cas de validation
-- **EXP-MAYO-001** — F-MAYO-001 : Huile de colza, Jaune d'œuf, Moutarde de Dijon, Vinaigre blanc, Sel fin
-- **EXP-GEL-PEC-001** — F-PEC-001 : Sucre blanc, Pectine HM, Acide citrique, Eau
-- **EXP-CUSTARD-001** — F-CUSTARD-001 : Lait entier, Jaune d'œuf, Sucre blanc, Farine de blé tendre, Beurre doux
-- **EXP-MERINGUE-001** — F-MER-001 : Blanc d'œuf, Sucre blanc, Crème de tartre
-- **EXP-BREAD-001** — F-BREAD-001 : Farine de blé tendre, Eau, Sel fin, Levure boulangère sèche
-- **EXP-CARAMEL-001** — F-CARAMEL-001 : Sucre blanc, Eau, Crème liquide entière, Beurre doux
-- **EXP-CHOCOLATE-001** — F-CHOC-001 : Chocolat noir 70%, Crème liquide entière
-- **EXP-DRESSING-001** — F-DRESS-001 : Huile d'olive, Vinaigre de vin rouge, Moutarde de Dijon, Sel fin
-- **EXP-SORBET-001** — F-SORB-001 : Eau, Sucre blanc, Jus de citron jaune, Fruit de la passion
-- **EXP-KIMCHI-001** — F-KIMCHI-001 : Chou chinois, Sel fin, Piment fort, Ail, Gingembre
+## 5. Validation cases
+- **EXP-MAYO-001** — F-MAYO-001 : Rapeseed oil (`Huile de colza`), Egg yolk (`Jaune d'œuf`), Dijon mustard (`Moutarde de Dijon`), White vinegar (`Vinaigre blanc`), Fine salt (`Sel fin`)
+- **EXP-GEL-PEC-001** — F-PEC-001 : White sugar (`Sucre blanc`), HM pectin (`Pectine HM`), Citric acid (`Acide citrique`), Water (`Eau`)
+- **EXP-CUSTARD-001** — F-CUSTARD-001 : Whole milk (`Lait entier`), Egg yolk (`Jaune d'œuf`), White sugar (`Sucre blanc`), Common wheat flour (`Farine de blé tendre`), Unsalted butter (`Beurre doux`)
+- **EXP-MERINGUE-001** — F-MER-001 : Egg white (`Blanc d'œuf`), White sugar (`Sucre blanc`), Cream of tartar (`Crème de tartre`)
+- **EXP-BREAD-001** — F-BREAD-001 : Common wheat flour (`Farine de blé tendre`), Water (`Eau`), Fine salt (`Sel fin`), Dry baker's yeast (`Levure boulangère sèche`)
+- **EXP-CARAMEL-001** — F-CARAMEL-001 : White sugar (`Sucre blanc`), Water (`Eau`), Full-fat liquid cream (`Crème liquide entière`), Unsalted butter (`Beurre doux`)
+- **EXP-CHOCOLATE-001** — F-CHOC-001 : Dark chocolate (`Chocolat noir 70%`), Full-fat liquid cream (`Crème liquide entière`)
+- **EXP-DRESSING-001** — F-DRESS-001 : Olive oil (`Huile d'olive`), Red wine vinegar (`Vinaigre de vin rouge`), Dijon mustard (`Moutarde de Dijon`), Fine salt (`Sel fin`)
+- **EXP-SORBET-001** — F-SORB-001 : Water (`Eau`), White sugar (`Sucre blanc`), Lemon juice (`Jus de citron jaune`), Passion fruit (`Fruit de la passion`)
+- **EXP-KIMCHI-001** — F-KIMCHI-001 : Chinese cabbage (`Chou chinois`), Fine salt (`Sel fin`), Hot chilli pepper (`Piment fort`), Garlic (`Ail`), Ginger (`Gingembre`)
 
-## 6. Sources bibliographiques
+## 6. Bibliographic sources
 - Damodaran (Food Proteins, CRC)
 - BeMiller (Carbohydrate Chemistry)
 - Phillips (Handbook of Hydrocolloids)
@@ -63,13 +63,13 @@
 - Lund (Maillard Reaction)
 - Srivastava/John (Fermentation)
 
-## 7. Zones de faiblesse
-- Cinétique des réactions : modèle simplifié (constante d'Arrhenius générique).
-- Ingrédients mixtes (préparations) : couverture limitée.
-- Paramètres sensoriels (texture humaine) : peu corrélés.
-- Couplage avec base aromatique Phase 3 : structurel mais non encore bidirectionnel.
+## 7. Weaknesses
+- Reaction kinetics: simplified model (generic Arrhenius constant).
+- Mixed ingredients (preparations): limited coverage.
+- Sensory parameters (human texture perception): weakly correlated.
+- Coupling with the Phase 3 aroma database: structural but not yet bidirectional.
 
 ## 8. Doctrine
-- Une règle s'applique UNIQUEMENT dans son `applicability_domain`.
-- En dehors, le moteur DOIT retourner `OUT_OF_DOMAIN` et baisse du score.
-- Aucune valeur « cachée » : si le moteur extrapole, c'est explicite et marqué.
+- A rule applies ONLY within its `applicability_domain`.
+- Outside that domain, the engine MUST return `OUT_OF_DOMAIN` and reduce the score.
+- No "hidden" values: if the engine extrapolates, this is explicit and flagged.

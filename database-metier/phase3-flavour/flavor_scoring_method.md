@@ -1,116 +1,116 @@
-# Méthode de scoring — Phase 3 (compatibilité sensorielle)
+# Scoring method — Phase 3 (sensory compatibility)
 
 - dataset_version: 1.0.0
 - schema_version: 1.0.0
 - generated_at: 2026-08-22
 
-## Vue d'ensemble
+## Overview
 
-Le score de compatibilité sensorielle pour une combinaison d'ingrédients
-`C = {i1, i2, ..., in}` est une combinaison pondérée de cinq dimensions :
+The sensory compatibility score for an ingredient combination
+`C = {i1, i2, ..., in}` is a weighted combination of five dimensions:
 
 ```
 score(C) =
-  + w1 * pair_quality          # qualité moyenne des paires
-  + w2 * sensory_balance        # équilibre gustatif
-  + w3 * aromatic_bridge        # couverture familles aromatiques
-  + w4 * empirical_support      # preuves empiriques (recettes, tradition)
-  + w5 * contextual_fit         # cohérence du contexte culinaire
-  - w6 * dominance              # pénalité si un ingrédient écrase
-  - w7 * masking                # pénalité si masquage
-  - w8 * uncertainty            # pénalité d'incertitude globale
+  + w1 * pair_quality          # mean quality of pairs
+  + w2 * sensory_balance        # taste balance
+  + w3 * aromatic_bridge        # aroma family coverage
+  + w4 * empirical_support      # empirical evidence (recipes, tradition)
+  + w5 * contextual_fit         # consistency with culinary context
+  - w6 * dominance              # penalty if one ingredient overwhelms the others
+  - w7 * masking                # penalty for masking
+  - w8 * uncertainty            # global uncertainty penalty
 ```
 
-Poids initiaux (v1) :
+Initial weights (v1) :
 
-| poids | valeur | justification |
+| weight | value | rationale |
 |---|---|---|
-| w1 | 0.25 | les paires restent la base |
-| w2 | 0.15 | équilibre important pour éviter monotonie |
-| w3 | 0.10 | pont aromatique : permet de gérer 3-5 ingrédients |
-| w4 | 0.20 | accord empirique : fort indice |
-| w5 | 0.10 | contexte (sucré vs salé vs cocktail) |
+| w1 | 0.25 | pairs remain the foundation |
+| w2 | 0.15 | balance is important to avoid monotony |
+| w3 | 0.10 | aromatic bridge: enables handling 3-5 ingredients |
+| w4 | 0.20 | empirical pairing: strong indication |
+| w5 | 0.10 | context (sweet vs savoury vs cocktail) |
 | w6 | 0.08 | dominance |
-| w7 | 0.07 | masquage |
-| w8 | 0.05 | incertitude |
+| w7 | 0.07 | masking |
+| w8 | 0.05 | uncertainty |
 
-Score final ∈ [0, 1]. Convention :
-- ≥ 0.85 : excellent accord, recommandé
-- 0.70–0.84 : bon accord
-- 0.55–0.69 : accord moyen
-- 0.40–0.54 : accord discutable
-- < 0.40 : éviter
+Final score ∈ [0, 1]. Convention:
+- ≥ 0.85 : excellent pairing, recommended
+- 0.70–0.84 : good pairing
+- 0.55–0.69 : average pairing
+- 0.40–0.54 : questionable pairing
+- < 0.40 : avoid
 
-## Composantes
+## Components
 
 ### pair_quality(C)
 
-Moyenne des scores binaires sur les paires de C, pondérée par le score de
-mapping (mapping_confidence) et la distance Jaccard sur composés aromatiques.
+Mean pairwise scores across the pairs in C, weighted by the mapping score
+(mapping_confidence) and Jaccard distance over aroma compounds.
 
 ### sensory_balance(C)
 
-Couverture de 5 dimensions sensorielles cibles : sweet / sour / salty / bitter /
-umami. Pénalité si une seule dimension dépasse 90% de l'intensité moyenne ou
-si une dimension manque complètement.
+Coverage of 5 target sensory dimensions: sweet / sour / salty / bitter /
+umami. Penalty if a single dimension exceeds 90% of the mean intensity or
+if one dimension is entirely missing.
 
 ### aromatic_bridge(C)
 
-Présence d'un ou plusieurs "ponts aromatiques" : ingrédients qui partagent
-des descripteurs avec au moins 2 autres membres de C, ce qui favorise
-l'harmonie. Calcul : pour chaque descripteur d, compter combien d'ingrédients
-de C le possèdent fortement (≥ 0.7). Le score = (nb descripteurs partagés par
-≥ 2 ingrédients) / (nb total de descripteurs distincts dans C).
+Presence of one or more "aromatic bridges": ingredients that share
+descriptors with at least 2 other members of C, promoting harmony.
+Calculation: for each descriptor d, count how many ingredients in C exhibit
+it strongly (≥ 0.7). Score = (number of descriptors shared by
+≥ 2 ingredients) / (total number of distinct descriptors in C).
 
 ### empirical_support(C)
 
-Présence dans `pairwise_flavor_evidence.csv` ou `higher_order_flavor_evidence.csv`
-de la combinaison (matching exact ou partiel). Score = max(support_observé).
+Presence of the combination in `pairwise_flavor_evidence.csv` or
+`higher_order_flavor_evidence.csv` (exact or partial match). Score = max(observed_support).
 
 ### contextual_fit(C)
 
-Cohérence avec le contexte culinaire déclaré (`savory`, `sweet`, `beverage`,
-`cocktail`, `bakery`, `sauce`, `fermented`, etc.). Pour la v1, heuristique :
-si tous les ingrédients sont typiques du contexte → 1.0 ; si 1 ingrédient
-hors contexte → 0.6 ; si plusieurs → pénalité supplémentaire.
+Consistency with the stated culinary context (`savory`, `sweet`, `beverage`,
+`cocktail`, `bakery`, `sauce`, `fermented`, etc.). Heuristic for v1:
+if all ingredients are typical of the context → 1.0; if 1 ingredient
+is out of context → 0.6; if several → additional penalty.
 
 ### dominance_risk(C)
 
-Si un seul ingrédient dépasse 90% du profil aromatique global (somme des
-descripteurs), pénalité proportionnelle à son score et à sa fréquence.
+If a single ingredient exceeds 90% of the overall aroma profile (sum of
+descriptors), apply a penalty proportional to its score and frequency.
 
 ### masking_risk(C)
 
-Si deux ingrédients partagent un descripteur dominant avec des intensités
-très proches (risque de redondance) OU si l'un contient un composé masquant
-les arômes de l'autre (ex. capsaïcine > 50 mg/100g dans une combinaison
-délicate), pénalité.
+If two ingredients share a dominant descriptor with very similar intensities
+(risk of redundancy) OR one contains a compound that masks the aromas of
+the other (e.g. capsaicin > 50 mg/100g in a delicate combination),
+apply a penalty.
 
 ### uncertainty(C)
 
-`1 - mean(mapping_confidence)`. Plus le mapping est incertain, plus la
-pénalité est forte.
+`1 - mean(mapping_confidence)`. The more uncertain the mapping, the greater the
+penalty.
 
-## Pondération non-arbitraire
+## Non-arbitrary weighting
 
-Les poids initiaux ont été choisis comme compromis raisonnable, **mais ils
-sont marqués comme calibrables**. La calibration future utilisera :
+The initial weights were chosen as a reasonable compromise, **but they
+are marked as calibratable**. Future calibration will use:
 
-- panels sensoriels (scores moyens sur 9 points)
-- préférences utilisateurs agrégées
-- benchmarks culinaires de référence
+- sensory panels (mean scores on a 9-point scale)
+- aggregated user preferences
+- reference culinary benchmarks
 - ablation studies
 
 ## Versions
 
-| version | date | changements |
+| version | date | changes |
 |---|---|---|
-| 1.0.0 | 2026-08-22 | Pondérations initiales, calcul sans ML. |
+| 1.0.0 | 2026-08-22 | Initial weights, calculation without ML. |
 
-## Pondération et usage
+## Weighting and usage
 
-Les pondérations NE sont PAS scientifiques : ce sont des heuristiques
-transparentes. Toute recommandation du moteur doit être accompagnée :
-- du niveau de confiance
-- des preuves empiriques (recettes, études)
-- de l'avertissement que le score est indicatif, pas une vérité universelle
+The weights are NOT scientific: they are transparent heuristics.
+Every recommendation from the engine must include:
+- the confidence level
+- empirical evidence (recipes, studies)
+- a warning that the score is indicative, not a universal truth
